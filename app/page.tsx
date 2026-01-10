@@ -2,17 +2,10 @@
 
 import { useAuth } from "./contexts/AuthContext";
 import Link from "next/link";
+import { Header } from "./components/Header";
 
 export default function Home() {
-  const { user, loading, logout, sendVerificationEmail, reloadUser, emailVerified } = useAuth();
-
-  const handleLogout = async () => {
-    try {
-      await logout();
-    } catch (error) {
-      console.error("Logout error:", error);
-    }
-  };
+  const { user, loading, sendVerificationEmail, reloadUser, emailVerified } = useAuth();
 
   const handleResendEmail = async () => {
     try {
@@ -46,22 +39,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="border-b border-gray-200 bg-white">
-        <div className="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
-          <Link href="/" className="text-lg font-semibold text-gray-900 hover:text-gray-600">
-            ホーム
-          </Link>
-          {user && (
-            <button
-              onClick={handleLogout}
-              className="px-3 py-1.5 text-sm text-gray-600 hover:text-gray-900 border border-gray-300 rounded-md hover:bg-gray-50"
-            >
-              ログアウト
-            </button>
-          )}
-        </div>
-      </header>
+      <Header />
 
       {/* Main Content */}
       <main className="max-w-3xl mx-auto px-4 py-12">
